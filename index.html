@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="深展之光">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#000000">
+    <title>深展之光</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #000000;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.1s ease;
+            overflow: hidden;
+        }
+
+        body.light-mode {
+            background-color: #ffffff;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .counter {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 500;
+            text-align: center;
+            transition: all 0.1s ease;
+        }
+
+        body.light-mode .counter {
+            background: rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            color: #000000;
+        }
+
+        .button {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-color: #FFD700;
+            border: none;
+            cursor: pointer;
+            font-size: 32px;
+            font-weight: bold;
+            color: #000000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.1s ease;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .button:active {
+            transform: scale(0.95);
+        }
+
+        body.light-mode .button {
+            background-color: #000000;
+            color: #ffffff;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 480px) {
+            .button {
+                width: 160px;
+                height: 160px;
+                font-size: 28px;
+            }
+
+            .counter {
+                font-size: 16px;
+                padding: 16px 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="counter">感谢你为世界发光 <span id="count">0</span> 次</div>
+        <button class="button" id="toggleButton">发光</button>
+    </div>
+
+    <script>
+        const toggleButton = document.getElementById('toggleButton');
+        const countElement = document.getElementById('count');
+        const body = document.body;
+
+        let count = parseInt(localStorage.getItem('shenzhanLightCount')) || 0;
+        let isLightMode = false;
+
+        countElement.textContent = count;
+
+        toggleButton.addEventListener('click', function() {
+            if (!isLightMode) {
+                body.classList.add('light-mode');
+                toggleButton.textContent = '关闭';
+                count++;
+                countElement.textContent = count;
+                localStorage.setItem('shenzhanLightCount', count);
+                isLightMode = true;
+            } else {
+                body.classList.remove('light-mode');
+                toggleButton.textContent = '发光';
+                isLightMode = false;
+            }
+        });
+    </script>
+</body>
+</html>
